@@ -8,7 +8,7 @@ if not WEBHOOK:
 out = Path("out")
 summary_path = out / "summary_ranked.csv"
 if not summary_path.exists():
-    raise SystemExit("summary_ranked.csv not found. Run Linkedin_Report_Task1.py first.")
+    raise SystemExit("summary_ranked.csv not found. Run Linkedin_Report.py first.")
 
 df = pd.read_csv(summary_path).head(3)
 lines = ["*Top LinkedIn Post(s) Today*"]
