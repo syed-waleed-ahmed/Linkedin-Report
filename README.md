@@ -44,3 +44,7 @@ The committed `out/` files come from the bundled sample, which has zero impressi
 ## Stack
 
 Python · pandas · NumPy · Matplotlib · Streamlit · Requests
+
+## License
+
+Released under the [MIT License](LICENSE).
