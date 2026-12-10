@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # app.py needs a Streamlit runtime and slack_alert.py posts to a webhook,
+      # so they are only compiled, never run.
+      - name: Byte-compile scripts
+        run: python -m py_compile Linkedin_Report.py app.py slack_alert.py
+
+      - name: Generate the report from the bundled sample
+        env:
+          MPLBACKEND: Agg
+        run: |
+          rm -rf out
+          python Linkedin_Report.py
+
+      - name: Check the expected outputs
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import pandas as pd
+
+          expected = [
+              "post_features_and_predictions.csv",
+              "post_icp_relevance.csv",
+              "summary_ranked.csv",
+              "engagement_rate_by_post.png",
+              "predicted_score_by_post.png",
+              "icp_relevance_by_post.png",
+              "linkedin_growth_report.html",
+          ]
+          out = Path("out")
+          missing = [f for f in expected if not (out / f).is_file() or (out / f).stat().st_size == 0]
+          assert not missing, f"missing or empty outputs: {missing}"
+
+          summary = pd.read_csv(out / "summary_ranked.csv")
+          assert len(summary) >= 1, "summary_ranked.csv has no rows"
+          for col in ["post_id", "engagement_rate", "ctr", "predicted_performance_score", "icp_relevance_score"]:
+              assert col in summary.columns, f"summary_ranked.csv lacks column {col}"
+
+          for png in out.glob("*.png"):
+              assert png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f"{png} is not a PNG"
+
+          html = (out / "linkedin_growth_report.html").read_text(encoding="utf-8")
+          assert "LinkedIn Single Post Report" in html
+
+          print("All expected outputs present:", ", ".join(expected))
+          EOF
