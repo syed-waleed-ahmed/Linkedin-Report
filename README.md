@@ -10,7 +10,7 @@ The sample data is a public Klarna post about its AI for Climate Resilience Prog
 
 **Predicted performance score.** A transparent heuristic: positive sentiment, 2 to 5 hashtags, 30 to 80 words and a question all raise the score, and very long posts or too many hashtags lower it. With at least five posts, the score is then multiplied by lifts learned from engagement by hashtag bucket, hour of day and weekday.
 
-**ICP relevance.** The audience breakdown (roles, seniority, industry, company size, as percentages) is weighted by the ICP, for example C-level 0.45, Fintech 0.5 and companies of 201 to 1000 people 0.5, and summed into a 0 to 1 score.
+**ICP relevance.** Each share in the audience breakdown (roles, seniority, industry, company size, as percentages) is divided by 100, multiplied by its ICP weight, for example C-level 0.45, Fintech 0.5 and companies of 201 to 1000 people 0.5, and the products are added up. The sum is not normalised to 0 to 1: with the default weights it can reach 1.75 (the largest weight in each group, 0.30 + 0.45 + 0.5 + 0.5, when each group's percentages add up to at most 100).
 
 ## Run it
 
@@ -38,6 +38,8 @@ python slack_alert.py
 | `summary_ranked.csv` | One row per post with engagement rate, CTR, predicted score and ICP relevance (the dashboard ranks them) |
 | `*.png` | Engagement rate, predicted score and ICP relevance charts |
 | `linkedin_growth_report.html` | A self-contained HTML report of the above |
+
+The committed `out/` files come from the bundled sample, which has zero impressions and clicks and an all-zero audience breakdown, so its engagement rate (119.0, engagements over an impressions floor of 1), CTR and ICP relevance are placeholders, not measurements.
 
 ## Stack
 
