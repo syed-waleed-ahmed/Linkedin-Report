@@ -1,5 +1,10 @@
 # LinkedIn Growth Report
 
+[![CI](https://github.com/syed-waleed-ahmed/Linkedin-Report/actions/workflows/ci.yml/badge.svg)](https://github.com/syed-waleed-ahmed/Linkedin-Report/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/syed-waleed-ahmed/Linkedin-Report?sort=semver)](https://github.com/syed-waleed-ahmed/Linkedin-Report/releases/latest)
+[![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A small prototype that analyzes how a LinkedIn post performs and whether it reaches the right audience. It extracts features from the post, predicts a performance score, and scores the post's audience against an Ideal Customer Profile (ICP). The results come out as CSV files, charts, an HTML report and a Streamlit dashboard.
 
 The sample data is a public Klarna post about its AI for Climate Resilience Program.
