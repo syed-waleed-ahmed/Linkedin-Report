@@ -148,7 +148,7 @@ df["ctr"] = (df["clicks"] / df["impressions"]).round(6)
 
 # Time features
 df["hour"] = pd.to_datetime(df["created_at"], errors="coerce").dt.hour
-df["weekday"] = pd.to_datetime(df["created_at"], errors="coerce").dt.dayofweek
+df["weekday"] = pd.to_datetime(df["created_at"], errors="coerce").dt.day_of_week
 
 # Base score
 df["predicted_performance_score"] = df.apply(predicted_performance_score_base, axis=1)
