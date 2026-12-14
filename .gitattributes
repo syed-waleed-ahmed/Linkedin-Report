@@ -1,0 +1,4 @@
+# out/ holds the sample outputs the scripts generate (CSVs, charts and the HTML
+# report). Mark them generated so GitHub's language statistics count only the
+# source code.
+out/** linguist-generated
