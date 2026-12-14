@@ -13,7 +13,7 @@ report to `out/`. A Streamlit dashboard reads `out/`, and an optional script pos
 ## Environment
 
 ```bash
-uv venv --seed --python 3.11 .venv
+uv venv --seed --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 ```
 
@@ -26,7 +26,7 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 ```
 
 `slack_alert.py` posts to a real webhook and needs `SLACK_WEBHOOK_URL`; do not run it unless asked. CI (Ubuntu,
-Python 3.11, `MPLBACKEND=Agg`) compiles the three scripts, deletes `out/`, reruns `Linkedin_Report.py`, and asserts
+Python 3.12, `MPLBACKEND=Agg`) compiles the three scripts, deletes `out/`, reruns `Linkedin_Report.py`, and asserts
 that the seven output files exist and are non-empty, that `summary_ranked.csv` has its five key columns, that the PNGs
 are real, and that the HTML has its title. `app.py` and `slack_alert.py` are compiled, never run. There is no test
 suite, linter or formatter.
